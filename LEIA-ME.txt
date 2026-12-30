@@ -1,0 +1,36 @@
+# Sistema de escala de voluntários
+
+## O que está incluído
+- Um único link público para todos.
+- 12 nomes provisórios de mulheres e 18 de homens.
+- Três períodos: Domingo de manhã, Domingo à noite e Quarta-feira.
+- Limite automático de 4 mulheres e 6 homens por período.
+- Um voto por nome cadastrado.
+- Painel administrativo para editar nomes, ver inscrições e remover uma inscrição.
+
+## Importante sobre a identificação
+O sistema não pede telefone nem código. A pessoa escolhe o próprio nome. Isso é simples, mas não comprova identidade: alguém poderia selecionar o nome de outra pessoa. O painel permite corrigir inscrições.
+
+## Como executar no computador
+1. Instale Python 3.10 ou superior.
+2. Na pasta do projeto, execute:
+   `pip install -r requirements.txt`
+3. Execute:
+   `streamlit run app.py`
+
+## Senha administrativa
+Antes de publicar, configure uma senha forte no arquivo `.streamlit/secrets.toml`:
+
+```toml
+ADMIN_PASSWORD = "coloque-uma-senha-forte-aqui"
+```
+
+Não compartilhe essa senha com os voluntários.
+
+## Publicar para gerar o link do WhatsApp
+O app precisa ser hospedado em um serviço que rode Streamlit. Você pode publicar pelo Streamlit Community Cloud conectando um repositório GitHub com `app.py` e `requirements.txt`.
+
+**Persistência dos dados:** o app usa SQLite (`escala.db`). Em hospedagem com armazenamento efêmero, os dados podem ser perdidos ao reiniciar ou republicar. Para uso real, hospede em ambiente com disco persistente ou adapte o banco para um serviço persistente (por exemplo, PostgreSQL). Não use o app com dados reais antes de configurar a persistência e a senha.
+
+## Editar os nomes
+Entre na aba Administração, digite a senha e altere cada nome provisório. Mantenha o perfil Mulher/Homem correto para que os limites de vagas funcionem.
