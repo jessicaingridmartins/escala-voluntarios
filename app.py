@@ -67,7 +67,7 @@ def participants(gender=None, active_only=True):
     query += " ORDER BY gender, name"
     return conn.execute(query, args).fetchall()
 
-st.title("📋 Escala de voluntários")
+st.title("📋 Escala dos Obreiros")
 st.caption("Escolha seu nome e reserve um dos períodos disponíveis.")
 
 tab_vote, tab_admin = st.tabs(["Fazer inscrição", "Administração"])
