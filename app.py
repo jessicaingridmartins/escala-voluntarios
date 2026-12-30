@@ -190,8 +190,6 @@ with tab_admin:
         st.error("Senha incorreta.")
     else:
         st.caption("Área reservada à organização.")
-else:
-    pass
 
 st.divider()
 st.caption("A inscrição é feita pelo nome selecionado. Como não há validação de identidade, cada pessoa deve escolher apenas o próprio nome.")
