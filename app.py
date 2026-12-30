@@ -3,7 +3,7 @@ import sqlite3
 import os
 from pathlib import Path
 
-st.set_page_config(page_title="Escala de voluntários", page_icon="📋", layout="centered")
+st.set_page_config(page_title="Escala de obreiros", page_icon="📋", layout="centered")
 
 DB_PATH = os.getenv("DB_PATH", "escala.db")
 ADMIN_PASSWORD = st.secrets.get("ADMIN_PASSWORD", os.getenv("ADMIN_PASSWORD", "troque-esta-senha"))
